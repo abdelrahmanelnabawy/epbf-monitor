@@ -11,6 +11,12 @@
 #define BPF_F_CPU                (1ULL << 40)
 #define BPF_F_ALL_CPUS           (1ULL << 41)
 
+// BCC's bundled uapi bpf.h predates struct bpf_task_work, but kernel
+// include/linux/bpf.h takes its sizeof/alignof. Mirror the uapi definition.
+struct bpf_task_work {
+    unsigned long long __opaque;
+} __attribute__((aligned(8)));
+
 #include <uapi/linux/ptrace.h>
 #include <uapi/linux/in.h>
 #include <net/sock.h>
